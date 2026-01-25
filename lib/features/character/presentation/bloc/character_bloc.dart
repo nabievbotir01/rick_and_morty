@@ -1,4 +1,4 @@
-import 'package:bloc/bloc.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
 import 'package:rick_and_morty/features/character/domain/entities/character_entity.dart';
@@ -47,12 +47,11 @@ class CharacterBloc extends Bloc<CharacterEvent, CharacterState> {
             emit(CharacterState.error(_mapFailureToMessage(failure)));
           },
           (favoriteIds) {
-            final updatedCharacters =
-                characters.map((character) {
-                  return character.copyWith(
-                    isFavorite: favoriteIds.contains(character.id),
-                  );
-                }).toList();
+            final updatedCharacters = characters.map((character) {
+              return character.copyWith(
+                isFavorite: favoriteIds.contains(character.id),
+              );
+            }).toList();
 
             emit(CharacterState.loaded(characters: updatedCharacters));
           },
@@ -77,13 +76,12 @@ class CharacterBloc extends Bloc<CharacterEvent, CharacterState> {
       );
 
       result.fold((failure) {}, (_) {
-        final updatedCharacters =
-            currentState.characters.map((character) {
-              if (character.id == event.character.id) {
-                return character.copyWith(isFavorite: newFavoriteStatus);
-              }
-              return character;
-            }).toList();
+        final updatedCharacters = currentState.characters.map((character) {
+          if (character.id == event.character.id) {
+            return character.copyWith(isFavorite: newFavoriteStatus);
+          }
+          return character;
+        }).toList();
 
         emit(CharacterState.loaded(characters: updatedCharacters));
       });
